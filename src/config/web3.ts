@@ -12,10 +12,10 @@ if (!projectId) {
 export const chains: [Chain, ...Chain[]] = [mainnet, arbitrum, polygon, base, optimism, bsc, avalanche];
 
 export const metadata = {
-  name: 'PledgeSwap',
-  description: 'Decentralized Exchange Protocol',
-  url: 'https://pledgeswap.com',
-  icons: ['https://pledgeswap.com/icon.png'],
+  name: 'AnonSwap',
+  description: 'DEX décentralisé et anonyme - Échangez des cryptomonnaies sans KYC',
+  url: 'https://anonswap.com',
+  icons: ['https://anonswap.com/icon.png'],
 };
 
 export const wagmiConfig = {

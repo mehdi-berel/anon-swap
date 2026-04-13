@@ -30,6 +30,23 @@ const nextConfig: NextConfig = {
             key: "Referrer-Policy",
             value: "origin-when-cross-origin",
           },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+          },
+          {
+            key: "Content-Security-Policy",
+            value: [
+              "default-src 'self'",
+              "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://verify.walletconnect.com https://verify.walletconnect.org",
+              "style-src 'self' 'unsafe-inline'",
+              "img-src 'self' data: https: blob:",
+              "font-src 'self' data:",
+              "connect-src 'self' https: wss: https://*.walletconnect.com https://*.walletconnect.org https://api.coincap.io",
+              "frame-src 'self' https://verify.walletconnect.com https://verify.walletconnect.org",
+              "worker-src 'self' blob:",
+            ].join("; "),
+          },
         ],
       },
     ];
