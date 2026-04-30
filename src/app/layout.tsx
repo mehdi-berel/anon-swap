@@ -34,7 +34,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <Web3Provider>
           <Header />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 bg-white dark:bg-gray-950">{children}</main>
           <Footer />
           <PrivacyBanner />
         </Web3Provider>

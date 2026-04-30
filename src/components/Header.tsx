@@ -20,10 +20,10 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-gray-950/80 backdrop-blur-md">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between gap-4">
-          {/* Left: Supported Chains */}
-          <div className="flex items-center gap-2 flex-shrink-0">
+      <div className="container mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex h-14 sm:h-16 items-center justify-between gap-2 sm:gap-4">
+          {/* Left: Supported Chains - Hidden on very small screens, compact on mobile */}
+          <div className="hidden sm:flex items-center gap-2 flex-shrink-0">
             <span className="text-xs text-gray-500 dark:text-gray-400 mr-1">Chaînes:</span>
             <div className="flex items-center gap-1.5">
               {/* Ethereum */}
@@ -53,32 +53,34 @@ export default function Header() {
             </div>
           </div>
 
-          {/* Center: Title */}
-          <Link href="/" className="flex items-center gap-2 absolute left-1/2 transform -translate-x-1/2">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center">
-              <span className="text-white font-bold text-sm">A</span>
+          {/* Center: Title - Always visible, responsive sizing */}
+          <Link href="/" className="flex items-center gap-1.5 sm:gap-2">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center flex-shrink-0">
+              <span className="text-white font-bold text-xs sm:text-sm">A</span>
             </div>
-            <span className="text-xl font-semibold text-gray-900 dark:text-white">
+            <span className="text-base sm:text-xl font-semibold text-gray-900 dark:text-white">
               AnonSwap
             </span>
           </Link>
 
-          {/* Right: Connect Wallet */}
+          {/* Right: Connect Wallet - Responsive button */}
           <div className="relative flex-shrink-0">
             {mounted && isConnected && address ? (
               <button 
                 onClick={() => setIsWalletModalOpen(true)}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-all"
+                className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white text-xs sm:text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-all"
               >
-                <div className="w-2 h-2 rounded-full bg-green-500"></div>
-                <span>{formatAddress(address)}</span>
+                <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-green-500"></div>
+                <span className="hidden sm:inline">{formatAddress(address)}</span>
+                <span className="sm:hidden">{formatAddress(address)}</span>
               </button>
             ) : (
               <button 
                 onClick={() => setIsWalletModalOpen(true)}
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 text-white text-sm font-medium hover:from-emerald-600 hover:to-green-700 transition-all shadow-lg shadow-emerald-500/25"
+                className="px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 text-white text-xs sm:text-sm font-medium hover:from-emerald-600 hover:to-green-700 transition-all shadow-lg shadow-emerald-500/25"
               >
-                Connecter le Portefeuille
+                <span className="hidden sm:inline">Connecter le Portefeuille</span>
+                <span className="sm:hidden">Connecter</span>
               </button>
             )}
 
